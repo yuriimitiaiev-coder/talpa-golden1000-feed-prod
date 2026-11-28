@@ -54,28 +54,26 @@ for offer in offers:
     assert price>0 and qty>=0,(sku,price,qty)
     if offer.get("available")=="false":
         assert qty==0,(sku,"unavailable must mean zero")
-# New catalog entries must be complete and supplier-available at initial PR test.
-# After deployment, expected stock-outs must NOT block periodic price/stock updates.
-new_skus=set(["7034491","1204-0519","1201-2202","1202-2205","90157","1129902","4355012","4372491","4352341","8340341","4371022","1203-2206","8322341","127128E8","124013-1K","250300","140751425","205271","50617","1513041","1514115","1301-2135","1303-2177","4014812","1922251","6075342","6811101"])
-assert new_skus.issubset(approved), "Rotation 001 SKU missing from approved target"
+# Check structural integrity for the previous and current rotation.
+# Only the current rotation needs live availability at the PR gate; subsequent
+# stock-outs of existing cards must not prevent ordinary updates.
+rotation_001_skus=set(["7034491","1204-0519","1201-2202","1202-2205","90157","1129902","4355012","4372491","4352341","8340341","4371022","1203-2206","8322341","127128E8","124013-1K","250300","140751425","205271","50617","1513041","1514115","1301-2135","1303-2177","4014812","1922251","6075342","6811101"])
+new_skus={"8322351","1001-0143","122607-2K"}
+assert new_skus.issubset(approved), "Rotation 002 SKU missing from approved target"
+assert not {"4375761","4375751","4375821"}.intersection(approved), "Excluded rotation 002 SKU returned"
 problems=[]
 for offer in offers:
     sku=(offer.findtext("vendorCode") or "").strip()
-    if sku not in new_skus:
+    if sku not in (rotation_001_skus | new_skus):
         continue
     title=(offer.findtext("name_ua") or offer.findtext("name") or "").strip()
     pictures=[(p.text or "").strip() for p in offer.findall("picture") if (p.text or "").strip()]
     if not title or title==sku:
         problems.append((sku,"missing real supplier title"))
+    if sku in new_skus and __import__("os").environ.get("GITHUB_EVENT_NAME")=="pull_request":
+        if offer.get("available")!="true" or float(offer.findtext("quantity_in_stock") or "0")<=0:
+            problems.append((sku,"not available for first publication"))
     if not pictures:
         problems.append((sku,"missing photograph"))
-    if __import__("os").environ.get("GITHUB_EVENT_NAME")=="pull_request":
-        if offer.get("available")!="true" or float(offer.findtext("quantity_in_stock") or "0")<=0:
-            # Rotation 001: approved one-SKU exception, supplier stock changed
-            # after Prom import. Only a truthful unavailable / zero state is allowed.
-            if sku == "4014812" and offer.get("available")=="false" and float(offer.findtext("quantity_in_stock") or "-1")==0:
-                print("WARNING: approved Rotation 001 stock exception 4014812 (unavailable, quantity zero)")
-            else:
-                problems.append((sku,"not available for first publication"))
 assert not problems,problems
 print(json.dumps({"result":"PASS","active":980,"reserve_capacity":20,"suppliers":dict(Counter(r["supplier"] for r in active))},ensure_ascii=False))
