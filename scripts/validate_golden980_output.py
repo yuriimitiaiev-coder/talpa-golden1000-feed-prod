@@ -16,7 +16,8 @@ pool=load_pool()
 active=[r for r in pool if r["status"]=="ACTIVE"]
 assert len(master)==len(pool)==len(active)==980,"980 ACTIVE expected"
 assert len({r["sku"] for r in master})==980,"duplicate master SKU"
-assert Counter(r["supplier"] for r in active)=={"SIGMA":560,"ZAINSTRUMENTOM":420}
+assert Counter(r["supplier"] for r in active)==Counter(r["supplier"] for r in master), "supplier counts must match approved snapshot"
+assert set(r["supplier"] for r in active)=={"SIGMA","ZAINSTRUMENTOM"}, "only approved suppliers"
 assert len({r["prom_offer_id"] for r in active})==980
 approved={r["sku"]:r for r in master}
 assert {r["sku"] for r in active}==set(approved)
@@ -55,7 +56,8 @@ for offer in offers:
         assert qty==0,(sku,"unavailable must mean zero")
 # New catalog entries must be complete and supplier-available at initial PR test.
 # After deployment, expected stock-outs must NOT block periodic price/stock updates.
-new_skus=set(["6010521","6049131","4008531","4242461","4372411","5022344","5021132","6022211","4401642","2622011","1520161","205250-2К","4241361","4401522","6034081","12325","1811491","1811551","4102761","1301321","1513061","5022474","6022221","4102771","1919262","1922071","4372441","1513051","4009021","4102522","4100212","1186081","1918822","5024564"])
+new_skus=set(["7034491","1204-0519","1201-2202","1202-2205","90157","1129902","4355012","4372491","4352341","8340341","4371022","1203-2206","8322341","127128E8","124013-1K","250300","140751425","205271","50617","1513041","1514115","1301-2135","1303-2177","4014812","1922251","6075342","6811101"])
+assert new_skus.issubset(approved), "Rotation 001 SKU missing from approved target"
 problems=[]
 for offer in offers:
     sku=(offer.findtext("vendorCode") or "").strip()

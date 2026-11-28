@@ -17,6 +17,31 @@ GPL_ECONOM_POLICY = {
 }
 
 
+
+# Rotation 001: explicitly approved SIGMA competitive prices. The supplier
+# discount (27%), turnover tax (6%), and category commissions are the
+# agreed calculation assumptions; 12.5% for 7034491 is a conservative estimate.
+# Never raise the selling price above the live supplier RRP for these overrides.
+# If the target becomes uneconomic, fall back to live RRP; if that is also
+# uneconomic, publish unavailable instead. This is before other order costs.
+SIGMA_ROTATION_001_PRICES = {
+    "7034491": (539.0, 0.125),
+    "8340341": (178.0, 0.0532),
+    "6075342": (298.0, 0.0757),
+    "1129902": (308.0, 0.0765),
+}
+
+
+def sigma_rotation_profit(selling: float, supplier_rrp: float, commission: float) -> float:
+    return selling * (1.0 - 0.06 - commission) - supplier_rrp * 0.73
+
+
+def sigma_rotation_policy(row: dict[str, str]):
+    if os.environ.get("GOLDEN980_MODE") == "1" and row["supplier"] == "SIGMA":
+        return SIGMA_ROTATION_001_PRICES.get(row["sku"])
+    return None
+
+
 # SIGMA media policy since 2026-10-03:
 # every ACTIVE SIGMA offer must use only a primary image mirrored through
 # TALPA GitHub Pages. Direct sigma.ua picture URLs are not emitted to Prom.
@@ -85,7 +110,16 @@ def effective_selling_price(source: etree._Element, row: dict[str, str]) -> str:
         if value <= 0:
             fail(f"Non-positive controlled selling price for {sku}: {raw!r}")
         return raw
-    return normalized_price(source, sku)
+    normal = normalized_price(source, sku)
+    policy = sigma_rotation_policy(row)
+    if policy is not None:
+        target, commission = policy
+        rrp = float(normal)
+        selling = min(target, rrp)
+        if sigma_rotation_profit(selling, rrp, commission) >= 10.0:
+            return f"{selling:.2f}"
+        print(f"WARNING: SIGMA rotation price override suspended for {sku}: insufficient margin at target")
+    return normal
 
 
 def source_quantity(source: etree._Element, supplier: str, available: bool) -> str:
@@ -189,6 +223,14 @@ def overlay_commercial(base: etree._Element, source: etree._Element, row: dict[s
     if group_id:
         set_child_text(out, "categoryId", group_id)
     available = source.get("available") == "true"
+    rotation_policy = sigma_rotation_policy(row)
+    if available and rotation_policy is not None:
+        _, commission = rotation_policy
+        rrp = float(normalized_price(source, sku))
+        selling = float(effective_selling_price(source, row))
+        if sigma_rotation_profit(selling, rrp, commission) < 10.0:
+            print(f"WARNING: SIGMA rotation SKU {sku} disabled by minimum profit guard")
+            available = False
     if supplier == "GPL" and available:
         policy = GPL_ECONOM_POLICY.get(sku)
         if policy is None:
