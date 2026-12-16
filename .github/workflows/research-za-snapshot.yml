@@ -20,7 +20,6 @@ jobs:
           set -euo pipefail
           python - <<'PY'
           import os
-          import math
           import re
           from collections import Counter
           from decimal import Decimal, InvalidOperation
@@ -43,11 +42,9 @@ jobs:
                   data = response.read(100_000_001)
               if not 500 <= len(data) <= 100_000_000:
                   raise ValueError('Unexpected feed size')
-              if re.search(br'<!DOCTYPE|<!ENTITY', data, re.I):
-                  # Supplier feeds commonly declare a YML DOCTYPE.
-                  # Disallow entity declarations and external identifiers.
-                  if re.search(br'<!ENTITY|<!DOCTYPE[^>]*(?:SYSTEM|PUBLIC)', data, re.I):
-                      raise ValueError('External XML declarations not allowed')
+              # ElementTree does not resolve external DTDs; reject entity declarations.
+              if re.search(br'<!ENTITY', data, re.I):
+                  raise ValueError('XML entity declarations not allowed')
               root = ET.fromstring(data)
               offers = root.findall('.//offer')
               if not offers:
