@@ -21,6 +21,7 @@ jobs:
           python - <<'PY'
           import os
           import re
+          import json
           from collections import Counter
           from decimal import Decimal, InvalidOperation
           from urllib.request import Request, urlopen
@@ -64,6 +65,19 @@ jobs:
                       sku_map[sku] = offer
               c = Counter()
               cats = set()
+              category_counts = Counter()
+              category_available = Counter()
+              parameter_names = Counter()
+              category_meta = {}
+              pickup_signals = 0
+              dimension_signals = 0
+              def safe_label(value):
+                  value = re.sub(r'[\r\n\t]+', ' ', value or '').strip()[:160]
+                  return '[redacted]' if re.search(r'https?://|@|[<>]', value, re.I) else value
+              for node in root.findall('.//categories/category'):
+                  cid = node.get('id', '')
+                  if cid:
+                      category_meta[cid] = (safe_label(node.text), safe_label(node.get('parentId', '')))
               for offer in sku_map.values():
                   raw = (offer.get('available') or '').lower()
                   c['available' if raw == 'true' else 'unavailable' if raw == 'false' else 'availability_unknown'] += 1
@@ -73,6 +87,15 @@ jobs:
                   category = (offer.findtext('categoryId') or '').strip()
                   if category:
                       cats.add(category)
+                      category_counts[category] += 1
+                      category_available[category] += raw == 'true'
+                  attrs = {(p.get('name') or '').strip() for p in offer.findall('param')}
+                  for attr in attrs:
+                      if attr:
+                          parameter_names[safe_label(attr)] += 1
+                  fields = ' '.join([name, offer.findtext('description_ua') or '', offer.findtext('description') or ''])
+                  pickup_signals += bool(re.search(r'(?:тільки|лише|только)\s+самовив[іо]з|только\s+самовывоз|самовывоз\s+только', fields, re.I))
+                  dimension_signals += any(re.search(r'габарит|упаков|пакуван|довжин|длина|розмір|размер|length|dimension|package', a, re.I) for a in attrs)
                   c['with_price'] += valid_price
                   c['with_name'] += bool(name)
                   c['with_photo'] += picture
@@ -87,6 +110,10 @@ jobs:
               print(f'Categories used: {len(cats)}')
               for key in ['available','unavailable','availability_unknown','with_price','with_name','with_photo','with_category','available_with_basic_fields','with_oldprice','with_quantity_field']:
                   print(f'{key}: {c[key]}')
+              print('CATEGORY_AUDIT ' + json.dumps([{'id':safe_label(cid),'name':category_meta.get(cid, ('',''))[0],'parent':category_meta.get(cid, ('',''))[1],'total':count,'available':category_available[cid]} for cid,count in sorted(category_counts.items())], ensure_ascii=False))
+              print('PARAMETER_AUDIT ' + json.dumps(parameter_names.most_common(200), ensure_ascii=False))
+              print(f'Pickup text signals (review only): {pickup_signals}')
+              print(f'Dimension-related parameter names (not package dimensions proof): {dimension_signals}')
               return len(sku_map), c['available'], c['available_with_basic_fields']
 
           lines = []
