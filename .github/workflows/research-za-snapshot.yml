@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Synthetic normalization tests
-        run: python -m unittest discover -s research/catalog -p 'test_normalize_catalog.py' -v
+        run: python -m unittest discover -s research/catalog -p 'test_*.py' -v
       - name: Normalize live sources in memory (aggregate only)
         env:
           ZA_FEED_URL: ${{ secrets.ZAINSTRUMENTOM_FEED_URL }}
