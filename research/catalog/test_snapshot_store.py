@@ -70,6 +70,12 @@ class TestSnapshot(unittest.TestCase):
         a=stage(self.db,data,times(T1),T1,BASE);activate(self.db,a,None,T1)
         with self.assertRaises(ValueError): self.add(T2)
         self.assertEqual(pointer(self.db)[0],a)
+    def test_catalog_scale(self):
+        data=[row(sku=f"S{i}") for i in range(7783)]+[row("ZAINSTRUMENTOM",sku=f"Z{i}") for i in range(1161)]
+        v=stage(self.db,data,times(T1),T1,{"SIGMA":7783,"ZAINSTRUMENTOM":1161})
+        activate(self.db,v,None,T1)
+        self.assertEqual(read_state(self.db,T1)["item_count"],8944)
+        self.assertEqual(public_projection(self.db),[])
     def test_reject_unapproved_status(self):
         data=records();data[0]["publication_status"]="approved"
         with self.assertRaises(ValueError): stage(self.db,data,times(T1),T1,BASE)
