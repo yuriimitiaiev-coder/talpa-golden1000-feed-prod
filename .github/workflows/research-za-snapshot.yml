@@ -1,139 +1,23 @@
 name: Research - ZaInstrumentom full catalog snapshot
-
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
-  catalog-audit:
+  catalog-normalization:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - name: Count full supplier catalogs (aggregate data only)
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Synthetic normalization tests
+        run: python -m unittest discover -s research/catalog -p 'test_normalize_catalog.py' -v
+      - name: Normalize live sources in memory (aggregate only)
         env:
           ZA_FEED_URL: ${{ secrets.ZAINSTRUMENTOM_FEED_URL }}
           SIGMA_FEED_URL: https://sigma.ua/bitrix/catalog_export/marketsigma_all_ua.php
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import os
-          import re
-          import json
-          from collections import Counter
-          from decimal import Decimal, InvalidOperation
-          from urllib.request import Request, urlopen
-          from xml.etree import ElementTree as ET
-
-          def money(value):
-              try:
-                  result = Decimal((value or '').strip().replace(',', '.'))
-                  return result.is_finite() and result > 0
-              except InvalidOperation:
-                  return False
-
-          def audit(label, env):
-              url = os.getenv(env, '')
-              if not url.startswith('https://'):
-                  raise ValueError('HTTPS source missing')
-              req = Request(url, headers={'User-Agent': 'TALPA-Catalog-Research/1.0'})
-              with urlopen(req, timeout=120) as response:
-                  data = response.read(100_000_001)
-              if not 500 <= len(data) <= 100_000_000:
-                  raise ValueError('Unexpected feed size')
-              # ElementTree does not resolve external DTDs; reject entity declarations.
-              if re.search(br'<!ENTITY', data, re.I):
-                  raise ValueError('XML entity declarations not allowed')
-              root = ET.fromstring(data)
-              offers = root.findall('.//offer')
-              if not offers:
-                  raise ValueError('No supplier offers')
-              sku_map = {}
-              duplicates = 0
-              missing_sku = 0
-              for offer in offers:
-                  sku = (offer.findtext('vendorCode') or '').strip()
-                  if not sku:
-                      missing_sku += 1
-                      continue
-                  if sku in sku_map:
-                      duplicates += 1
-                  previous = sku_map.get(sku)
-                  if previous is None or (previous.get('available') != 'true' and offer.get('available') == 'true'):
-                      sku_map[sku] = offer
-              c = Counter()
-              cats = set()
-              category_counts = Counter()
-              category_available = Counter()
-              parameter_names = Counter()
-              category_meta = {}
-              pickup_signals = 0
-              dimension_signals = 0
-              def safe_label(value):
-                  value = re.sub(r'[\r\n\t]+', ' ', value or '').strip()[:160]
-                  return '[redacted]' if re.search(r'https?://|@|[<>]', value, re.I) else value
-              for node in root.findall('.//categories/category'):
-                  cid = node.get('id', '')
-                  if cid:
-                      category_meta[cid] = (safe_label(node.text), safe_label(node.get('parentId', '')))
-              for offer in sku_map.values():
-                  raw = (offer.get('available') or '').lower()
-                  c['available' if raw == 'true' else 'unavailable' if raw == 'false' else 'availability_unknown'] += 1
-                  name = (offer.findtext('name_ua') or offer.findtext('name') or '').strip()
-                  picture = any((p.text or '').strip() for p in offer.findall('picture'))
-                  valid_price = money(offer.findtext('price'))
-                  category = (offer.findtext('categoryId') or '').strip()
-                  if category:
-                      cats.add(category)
-                      category_counts[category] += 1
-                      category_available[category] += raw == 'true'
-                  attrs = {(p.get('name') or '').strip() for p in offer.findall('param')}
-                  for attr in attrs:
-                      if attr:
-                          parameter_names[safe_label(attr)] += 1
-                  fields = ' '.join([name, offer.findtext('description_ua') or '', offer.findtext('description') or ''])
-                  pickup_signals += bool(re.search(r'(?:тільки|лише|только)\s+самовив[іо]з|только\s+самовывоз|самовывоз\s+только', fields, re.I))
-                  dimension_signals += any(re.search(r'габарит|упаков|пакуван|довжин|длина|розмір|размер|length|dimension|package', a, re.I) for a in attrs)
-                  c['with_price'] += valid_price
-                  c['with_name'] += bool(name)
-                  c['with_photo'] += picture
-                  c['with_category'] += bool(category)
-                  c['available_with_basic_fields'] += raw == 'true' and valid_price and bool(name) and picture and bool(category)
-                  c['with_oldprice'] += money(offer.findtext('oldprice'))
-                  c['with_quantity_field'] += bool((offer.findtext('quantity_in_stock') or '').strip())
-              print(f'### {label}')
-              print(f'Raw offers: {len(offers)}')
-              print(f'Unique vendorCode: {len(sku_map)}')
-              print(f'Duplicate SKU rows: {duplicates}; missing SKU rows: {missing_sku}')
-              print(f'Categories used: {len(cats)}')
-              for key in ['available','unavailable','availability_unknown','with_price','with_name','with_photo','with_category','available_with_basic_fields','with_oldprice','with_quantity_field']:
-                  print(f'{key}: {c[key]}')
-              print('CATEGORY_AUDIT ' + json.dumps([{'id':safe_label(cid),'name':category_meta.get(cid, ('',''))[0],'parent':category_meta.get(cid, ('',''))[1],'total':count,'available':category_available[cid]} for cid,count in sorted(category_counts.items())], ensure_ascii=False))
-              print('PARAMETER_AUDIT ' + json.dumps(parameter_names.most_common(200), ensure_ascii=False))
-              print(f'Pickup text signals (review only): {pickup_signals}')
-              print(f'Dimension-related parameter names (not package dimensions proof): {dimension_signals}')
-              return len(sku_map), c['available'], c['available_with_basic_fields']
-
-          lines = []
-          failed = False
-          totals = [0, 0, 0]
-          for label, env in [('SIGMA','SIGMA_FEED_URL'), ('ZaInstrumentom','ZA_FEED_URL')]:
-              try:
-                  counts = audit(label, env)
-                  totals = [a+b for a,b in zip(totals, counts)]
-                  lines.append(f'| {label} | {counts[0]} | {counts[1]} | {counts[2]} |')
-              except Exception as exc:
-                  # Never print exception details: URLs or raw data may be sensitive.
-                  print(f'{label}: audit failed ({type(exc).__name__})')
-                  lines.append(f'| {label} | HOLD | HOLD | HOLD |')
-                  failed = True
-          if not failed:
-              lines.append(f'| TOTAL (supplier SKU keys) | {totals[0]} | {totals[1]} | {totals[2]} |')
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
-              summary.write('## CATALOG-001A — inventory\\n\\n| Supplier | Unique SKU | Available | Available + basic fields |\\n|---|---:|---:|---:|\\n'.replace('\\n','\n'))
-              summary.write('\n'.join(lines)+'\n\nNot a sale-ready count: logistics, margin, rights, and cross-supplier duplicates still require validation. No source XML or URLs are published.\n')
-          if failed:
-              raise SystemExit(1)
-          PY
+        run: python research/catalog/normalize_catalog.py
