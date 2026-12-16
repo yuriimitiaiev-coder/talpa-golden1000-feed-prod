@@ -1,0 +1,2402 @@
+{
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "source_run": 49789305657,
+  "source_date": "2026-12-16",
+  "categories": {
+    "hand": "Ручний інструмент",
+    "power": "Електроінструмент",
+    "pneumatic": "Пневмоінструмент і компресори",
+    "consumables": "Оснащення та витратні матеріали",
+    "construction": "Будівництво та ремонт",
+    "measuring": "Вимірювальні прилади та інструменти",
+    "workshop": "Обладнання майстерень та СТО",
+    "ppe": "Засоби індивідуального захисту",
+    "garden": "Сад та господарство",
+    "storage": "Зберігання інструментів",
+    "plumbing": "Сантехніка",
+    "pumps": "Насоси та водопостачання",
+    "welding": "Зварювання та паяння",
+    "energy": "Генератори та обігрівачі",
+    "spares": "Запчастини",
+    "fasteners": "Кріплення та монтажні матеріали",
+    "review": "Потребує класифікації (не публікувати)"
+  },
+  "mappings": [
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "101",
+      "source_name": "Гідроакумулятори",
+      "source_parent": "100",
+      "category": "pumps",
+      "total": 40,
+      "available": 23
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "102",
+      "source_name": "Розширювальні бачки",
+      "source_parent": "100",
+      "category": "pumps",
+      "total": 16,
+      "available": 10
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "103",
+      "source_name": "Комплектуючі для насосів",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 97,
+      "available": 60
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "106",
+      "source_name": "Свердла",
+      "source_parent": "105",
+      "category": "consumables",
+      "total": 574,
+      "available": 281
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "112",
+      "source_name": "Коронки",
+      "source_parent": "105",
+      "category": "consumables",
+      "total": 112,
+      "available": 54
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "117",
+      "source_name": "Зубила",
+      "source_parent": "105",
+      "category": "consumables",
+      "total": 37,
+      "available": 5
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "118",
+      "source_name": "Диски для болгарки (Відрізні круги)",
+      "source_parent": "105",
+      "category": "consumables",
+      "total": 101,
+      "available": 66
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1191",
+      "source_name": "Шланги LayFlat (LFT) і комплекуючі",
+      "source_parent": "209",
+      "category": "garden",
+      "total": 21,
+      "available": 19
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1192",
+      "source_name": "Крапельний полив",
+      "source_parent": "209",
+      "category": "garden",
+      "total": 55,
+      "available": 54
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1193",
+      "source_name": "Шланги для поливу та аксесуари",
+      "source_parent": "209",
+      "category": "garden",
+      "total": 77,
+      "available": 23
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1195",
+      "source_name": "Насадки для поливу",
+      "source_parent": "209",
+      "category": "garden",
+      "total": 43,
+      "available": 35
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1196",
+      "source_name": "Дощувачі (зрошувачі)",
+      "source_parent": "209",
+      "category": "garden",
+      "total": 22,
+      "available": 19
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1197",
+      "source_name": "Комплектуючі для поливу",
+      "source_parent": "209",
+      "category": "garden",
+      "total": 51,
+      "available": 47
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1239",
+      "source_name": "Міні садові інструменти",
+      "source_parent": "558",
+      "category": "garden",
+      "total": 21,
+      "available": 20
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "124",
+      "source_name": "Плашки та мітчики",
+      "source_parent": "105",
+      "category": "consumables",
+      "total": 40,
+      "available": 40
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1240",
+      "source_name": "Лопати",
+      "source_parent": "558",
+      "category": "garden",
+      "total": 28,
+      "available": 18
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1241",
+      "source_name": "Граблі",
+      "source_parent": "558",
+      "category": "garden",
+      "total": 19,
+      "available": 18
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1242",
+      "source_name": "Вила",
+      "source_parent": "558",
+      "category": "garden",
+      "total": 3,
+      "available": 3
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1243",
+      "source_name": "Сапки",
+      "source_parent": "558",
+      "category": "garden",
+      "total": 2,
+      "available": 0
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "125",
+      "source_name": "Бури по бетону",
+      "source_parent": "105",
+      "category": "consumables",
+      "total": 130,
+      "available": 47
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "129",
+      "source_name": "Степлер будівельний",
+      "source_parent": "128",
+      "category": "construction",
+      "total": 11,
+      "available": 8
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "130",
+      "source_name": "Заклепочники",
+      "source_parent": "128",
+      "category": "construction",
+      "total": 17,
+      "available": 12
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "131",
+      "source_name": "Клейові пістолети (термопістолети)",
+      "source_parent": "128",
+      "category": "construction",
+      "total": 14,
+      "available": 11
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "132",
+      "source_name": "Пістолети для герметиків",
+      "source_parent": "128",
+      "category": "construction",
+      "total": 12,
+      "available": 11
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "134",
+      "source_name": "Паяльники та пальники",
+      "source_parent": "128",
+      "category": "welding",
+      "total": 80,
+      "available": 52
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1356",
+      "source_name": "Напилки",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 15,
+      "available": 15
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1361",
+      "source_name": "Інструменти для кріплення деталей",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 4,
+      "available": 4
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1362",
+      "source_name": "Щітки та мітли",
+      "source_parent": "558",
+      "category": "garden",
+      "total": 17,
+      "available": 13
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "1363",
+      "source_name": "Запчастини до ланцюгових пил",
+      "source_parent": "633",
+      "category": "spares",
+      "total": 12,
+      "available": 12
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "137",
+      "source_name": "Рівні будівельні",
+      "source_parent": "136",
+      "category": "measuring",
+      "total": 71,
+      "available": 39
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "138",
+      "source_name": "Рулетки",
+      "source_parent": "136",
+      "category": "measuring",
+      "total": 79,
+      "available": 42
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "139",
+      "source_name": "Штангенциркулі",
+      "source_parent": "136",
+      "category": "measuring",
+      "total": 9,
+      "available": 3
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "140",
+      "source_name": "Косинці і лінійки",
+      "source_parent": "136",
+      "category": "measuring",
+      "total": 13,
+      "available": 13
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "141",
+      "source_name": "Мультиметри і фазометри",
+      "source_parent": "136",
+      "category": "measuring",
+      "total": 10,
+      "available": 3
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "142",
+      "source_name": "Далекоміри",
+      "source_parent": "136",
+      "category": "measuring",
+      "total": 7,
+      "available": 4
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "144",
+      "source_name": "Сантехнічні ключі",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 52,
+      "available": 36
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "148",
+      "source_name": "Шестигранні ключі",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 47,
+      "available": 20
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "152",
+      "source_name": "Стамески",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 28,
+      "available": 28
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "153",
+      "source_name": "Струбцини та лещата",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 51,
+      "available": 37
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "154",
+      "source_name": "Ножівки",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 35,
+      "available": 23
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "155",
+      "source_name": "Стусло",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 6,
+      "available": 5
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "156",
+      "source_name": "Обжимний інструмент",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 18,
+      "available": 11
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "158",
+      "source_name": "Гідравлічні домкрати",
+      "source_parent": "157",
+      "category": "workshop",
+      "total": 39,
+      "available": 21
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "160",
+      "source_name": "Лебідки і талі",
+      "source_parent": "157",
+      "category": "workshop",
+      "total": 7,
+      "available": 2
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "161",
+      "source_name": "Торцеві головки",
+      "source_parent": "157",
+      "category": "hand",
+      "total": 97,
+      "available": 80
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "168",
+      "source_name": "Набори інструментів",
+      "source_parent": "157",
+      "category": "hand",
+      "total": 61,
+      "available": 30
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "169",
+      "source_name": "Ключі-тріскачки",
+      "source_parent": "157",
+      "category": "hand",
+      "total": 21,
+      "available": 12
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "170",
+      "source_name": "Перехідники, кардани, подовжувачі, воротки",
+      "source_parent": "157",
+      "category": "hand",
+      "total": 42,
+      "available": 25
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "172",
+      "source_name": "Мийки високого тиску",
+      "source_parent": "157",
+      "category": "workshop",
+      "total": 48,
+      "available": 25
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "174",
+      "source_name": "Мастильне обладнання",
+      "source_parent": "157",
+      "category": "workshop",
+      "total": 12,
+      "available": 10
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "176",
+      "source_name": "Компресор",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 37,
+      "available": 25
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "177",
+      "source_name": "Пневмогайковерти",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 6,
+      "available": 3
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "178",
+      "source_name": "Пневмодрилі",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 1,
+      "available": 0
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "179",
+      "source_name": "Пневмостеплери",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 6,
+      "available": 2
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "180",
+      "source_name": "Пневмоножиці",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 1,
+      "available": 0
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "181",
+      "source_name": "Пневмошліфмашини",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 18,
+      "available": 1
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "182",
+      "source_name": "Набори пневматичного інструменту",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 3,
+      "available": 1
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "183",
+      "source_name": "Пневматичні фарбопульти",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 50,
+      "available": 29
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "184",
+      "source_name": "Пневматичні пістолети для розпилення і нагнітання",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 6,
+      "available": 6
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "185",
+      "source_name": "Пневматичні пістолети для накачування шин",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 13,
+      "available": 4
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "186",
+      "source_name": "Продувальні пневмопістолети",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 11,
+      "available": 7
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "187",
+      "source_name": "Фітинги для пневмоінструменту",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 202,
+      "available": 117
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "188",
+      "source_name": "Шланги високого тиску",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 60,
+      "available": 21
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "190",
+      "source_name": "Ножі будівельні",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 36,
+      "available": 27
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "191",
+      "source_name": "Плиткорізи",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 20,
+      "available": 11
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "192",
+      "source_name": "Склорізи",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 1,
+      "available": 1
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "193",
+      "source_name": "Цикли і полотна (рашпільние рубанки)",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 2,
+      "available": 0
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "194",
+      "source_name": "Шпателі",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 58,
+      "available": 41
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "195",
+      "source_name": "Міксери будівельні",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 15,
+      "available": 13
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "196",
+      "source_name": "Малярські пензлі",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 70,
+      "available": 35
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "197",
+      "source_name": "Валики малярські",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 81,
+      "available": 50
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "200",
+      "source_name": "Окуляри захисні",
+      "source_parent": "199",
+      "category": "ppe",
+      "total": 52,
+      "available": 28
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "201",
+      "source_name": "Рукавички захисні",
+      "source_parent": "199",
+      "category": "ppe",
+      "total": 97,
+      "available": 43
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "202",
+      "source_name": "Респіратори та фільтри",
+      "source_parent": "199",
+      "category": "ppe",
+      "total": 24,
+      "available": 19
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "203",
+      "source_name": "Навушники протишумні",
+      "source_parent": "199",
+      "category": "ppe",
+      "total": 3,
+      "available": 3
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "205",
+      "source_name": "Спецодяг",
+      "source_parent": "199",
+      "category": "ppe",
+      "total": 37,
+      "available": 26
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "207",
+      "source_name": "Сходи і драбини",
+      "source_parent": "206",
+      "category": "construction",
+      "total": 54,
+      "available": 49
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "208",
+      "source_name": "Інвентар для догляду за деревами, кущами і газоном",
+      "source_parent": "206",
+      "category": "garden",
+      "total": 47,
+      "available": 45
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "212",
+      "source_name": "Фарбопульт електричний",
+      "source_parent": "210",
+      "category": "power",
+      "total": 31,
+      "available": 28
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "404",
+      "source_name": "Ножиці по металу і пластику",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 26,
+      "available": 14
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "464",
+      "source_name": "Монтувалки",
+      "source_parent": "157",
+      "category": "hand",
+      "total": 4,
+      "available": 4
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "466",
+      "source_name": "Хрестики та клини для плитки",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 18,
+      "available": 7
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "467",
+      "source_name": "Склодомкрати",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 3,
+      "available": 3
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "473",
+      "source_name": "Реле та контролери",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 36,
+      "available": 30
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "475",
+      "source_name": "Устаткування для підготовки подачі повітря",
+      "source_parent": "175",
+      "category": "pneumatic",
+      "total": 20,
+      "available": 7
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "477",
+      "source_name": "Шліфувальний блок",
+      "source_parent": "127",
+      "category": "consumables",
+      "total": 5,
+      "available": 4
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "478",
+      "source_name": "Шліфувальні губки",
+      "source_parent": "127",
+      "category": "consumables",
+      "total": 22,
+      "available": 8
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "479",
+      "source_name": "Пелюсткові круги",
+      "source_parent": "127",
+      "category": "consumables",
+      "total": 29,
+      "available": 28
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "480",
+      "source_name": "Шліфувальний круг на липучці",
+      "source_parent": "127",
+      "category": "consumables",
+      "total": 60,
+      "available": 28
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "483",
+      "source_name": "Наждачний папір",
+      "source_parent": "127",
+      "category": "consumables",
+      "total": 52,
+      "available": 37
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "484",
+      "source_name": "Диск для наждачного паперу",
+      "source_parent": "127",
+      "category": "consumables",
+      "total": 4,
+      "available": 4
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "485",
+      "source_name": "Абразивна сітка",
+      "source_parent": "127",
+      "category": "consumables",
+      "total": 10,
+      "available": 5
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "486",
+      "source_name": "Щітки зачисні для дрилів",
+      "source_parent": "127",
+      "category": "consumables",
+      "total": 80,
+      "available": 73
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "487",
+      "source_name": "Щітки по металу ручні",
+      "source_parent": "127",
+      "category": "hand",
+      "total": 8,
+      "available": 7
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "522",
+      "source_name": "Мультиінструменти",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 17,
+      "available": 6
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "539",
+      "source_name": "Промислові насоси",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 218,
+      "available": 156
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "554",
+      "source_name": "Шліфувальні камені",
+      "source_parent": "127",
+      "category": "consumables",
+      "total": 2,
+      "available": 2
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "555",
+      "source_name": "Рубанки",
+      "source_parent": "143",
+      "category": "hand",
+      "total": 1,
+      "available": 1
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "559",
+      "source_name": "Будівельна стрічка, скотч і стретч-плівка",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 92,
+      "available": 67
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "573",
+      "source_name": "Ліска для тримера",
+      "source_parent": "206",
+      "category": "garden",
+      "total": 74,
+      "available": 31
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "601",
+      "source_name": "Автохімія",
+      "source_parent": "157",
+      "category": "workshop",
+      "total": 8,
+      "available": 8
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "609",
+      "source_name": "Змішувачі для ванни",
+      "source_parent": "608",
+      "category": "plumbing",
+      "total": 66,
+      "available": 50
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "610",
+      "source_name": "Змішувачі для біде",
+      "source_parent": "608",
+      "category": "plumbing",
+      "total": 6,
+      "available": 6
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "611",
+      "source_name": "Змішувачі для душа",
+      "source_parent": "608",
+      "category": "plumbing",
+      "total": 26,
+      "available": 20
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "612",
+      "source_name": "Змішувачі для кухні",
+      "source_parent": "608",
+      "category": "plumbing",
+      "total": 99,
+      "available": 84
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "613",
+      "source_name": "Змішувачі для умивальника",
+      "source_parent": "608",
+      "category": "plumbing",
+      "total": 45,
+      "available": 29
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "615",
+      "source_name": "Проточні водонагрівачі",
+      "source_parent": "608",
+      "category": "plumbing",
+      "total": 24,
+      "available": 11
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "617",
+      "source_name": "Відра будівельні",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 12,
+      "available": 0
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "620",
+      "source_name": "Будівельні пилососи",
+      "source_parent": "210",
+      "category": "power",
+      "total": 7,
+      "available": 1
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "629",
+      "source_name": "Набори гайкових ключів",
+      "source_parent": "157",
+      "category": "hand",
+      "total": 35,
+      "available": 15
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "630",
+      "source_name": "Гайкові ключі",
+      "source_parent": "157",
+      "category": "hand",
+      "total": 259,
+      "available": 144
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "634",
+      "source_name": "Запчастини для гідравлічного інструменту та обладнання",
+      "source_parent": "633",
+      "category": "spares",
+      "total": 13,
+      "available": 7
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "635",
+      "source_name": "Зернодробарки",
+      "source_parent": "206",
+      "category": "garden",
+      "total": 4,
+      "available": 3
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "636",
+      "source_name": "Запчастини для бензогенераторов",
+      "source_parent": "633",
+      "category": "spares",
+      "total": 79,
+      "available": 29
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "657",
+      "source_name": "Цвяхи планкові",
+      "source_parent": "631",
+      "category": "fasteners",
+      "total": 15,
+      "available": 9
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "658",
+      "source_name": "Правила",
+      "source_parent": "136",
+      "category": "construction",
+      "total": 16,
+      "available": 12
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "659",
+      "source_name": "Скоби для степлера",
+      "source_parent": "631",
+      "category": "fasteners",
+      "total": 46,
+      "available": 27
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "660",
+      "source_name": "Стрижні клейові",
+      "source_parent": "631",
+      "category": "consumables",
+      "total": 20,
+      "available": 7
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "661",
+      "source_name": "Пістолети для монтажної піни",
+      "source_parent": "128",
+      "category": "construction",
+      "total": 11,
+      "available": 6
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "662",
+      "source_name": "Заклепки",
+      "source_parent": "631",
+      "category": "fasteners",
+      "total": 67,
+      "available": 36
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "663",
+      "source_name": "Хомути",
+      "source_parent": "631",
+      "category": "fasteners",
+      "total": 134,
+      "available": 100
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "664",
+      "source_name": "Ремкомплекти",
+      "source_parent": "631",
+      "category": "spares",
+      "total": 57,
+      "available": 33
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "665",
+      "source_name": "Запчастини до компресорів",
+      "source_parent": "633",
+      "category": "spares",
+      "total": 231,
+      "available": 147
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "667",
+      "source_name": "Бокорізи",
+      "source_parent": "666",
+      "category": "hand",
+      "total": 24,
+      "available": 17
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "668",
+      "source_name": "Довгогубці та тонкогубці",
+      "source_parent": "666",
+      "category": "hand",
+      "total": 36,
+      "available": 16
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "669",
+      "source_name": "Кліщі",
+      "source_parent": "666",
+      "category": "hand",
+      "total": 16,
+      "available": 10
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "670",
+      "source_name": "Круглогубці",
+      "source_parent": "666",
+      "category": "hand",
+      "total": 2,
+      "available": 1
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "671",
+      "source_name": "Плоскогубці та пасатижі",
+      "source_parent": "666",
+      "category": "hand",
+      "total": 27,
+      "available": 16
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "672",
+      "source_name": "Знімач стопорних кілець",
+      "source_parent": "666",
+      "category": "hand",
+      "total": 13,
+      "available": 13
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "674",
+      "source_name": "Набори викруток",
+      "source_parent": "673",
+      "category": "hand",
+      "total": 32,
+      "available": 22
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "675",
+      "source_name": "Викрутки з насадками",
+      "source_parent": "673",
+      "category": "hand",
+      "total": 8,
+      "available": 5
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "676",
+      "source_name": "Біти",
+      "source_parent": "673",
+      "category": "consumables",
+      "total": 80,
+      "available": 46
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "677",
+      "source_name": "Хрестові викрутки",
+      "source_parent": "673",
+      "category": "hand",
+      "total": 51,
+      "available": 18
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "678",
+      "source_name": "Викрутки з прямим шліцом",
+      "source_parent": "673",
+      "category": "hand",
+      "total": 57,
+      "available": 30
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "679",
+      "source_name": "Шестигранні викрутки",
+      "source_parent": "673",
+      "category": "hand",
+      "total": 3,
+      "available": 0
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "680",
+      "source_name": "Реверсивні викрутки",
+      "source_parent": "673",
+      "category": "hand",
+      "total": 7,
+      "available": 4
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "681",
+      "source_name": "Викрутка з гнучким валом",
+      "source_parent": "673",
+      "category": "hand",
+      "total": 2,
+      "available": 2
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "683",
+      "source_name": "Молотки та кувалди",
+      "source_parent": "682",
+      "category": "hand",
+      "total": 52,
+      "available": 42
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "684",
+      "source_name": "Сокири та колуни",
+      "source_parent": "682",
+      "category": "hand",
+      "total": 25,
+      "available": 18
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "685",
+      "source_name": "Ломи та цвяходери",
+      "source_parent": "682",
+      "category": "hand",
+      "total": 16,
+      "available": 14
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "686",
+      "source_name": "Зубила і просічки",
+      "source_parent": "682",
+      "category": "hand",
+      "total": 8,
+      "available": 5
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "687",
+      "source_name": "Запчастини до кормоподрібнювачів",
+      "source_parent": "633",
+      "category": "spares",
+      "total": 8,
+      "available": 3
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "688",
+      "source_name": "Запчастини до мийок високого тиску",
+      "source_parent": "633",
+      "category": "spares",
+      "total": 84,
+      "available": 57
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "689",
+      "source_name": "Ящики для інструментів",
+      "source_parent": "606",
+      "category": "storage",
+      "total": 75,
+      "available": 20
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "690",
+      "source_name": "Сумки для інструментів",
+      "source_parent": "606",
+      "category": "storage",
+      "total": 10,
+      "available": 1
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "691",
+      "source_name": "Рюкзак для інструменту",
+      "source_parent": "606",
+      "category": "storage",
+      "total": 3,
+      "available": 1
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "692",
+      "source_name": "Пояси, кишені, поясні сумки",
+      "source_parent": "606",
+      "category": "storage",
+      "total": 9,
+      "available": 3
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "693",
+      "source_name": "Тумби",
+      "source_parent": "606",
+      "category": "storage",
+      "total": 2,
+      "available": 2
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "694",
+      "source_name": "Органайзери для метизів",
+      "source_parent": "606",
+      "category": "storage",
+      "total": 39,
+      "available": 14
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "695",
+      "source_name": "Каналізаційні насосні станції",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 5,
+      "available": 4
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "696",
+      "source_name": "Фекальні насоси",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 28,
+      "available": 26
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "697",
+      "source_name": "Перетворювач частоти для насоса",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 12,
+      "available": 7
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "711",
+      "source_name": "Запчастини для електроінструмента",
+      "source_parent": "633",
+      "category": "spares",
+      "total": 14,
+      "available": 5
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "717",
+      "source_name": "Будівельна хімія",
+      "source_parent": "128",
+      "category": "construction",
+      "total": 25,
+      "available": 14
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "719",
+      "source_name": "Автомобільні компресори",
+      "source_parent": "157",
+      "category": "workshop",
+      "total": 5,
+      "available": 3
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "729",
+      "source_name": "Обприскувачі",
+      "source_parent": "206",
+      "category": "garden",
+      "total": 24,
+      "available": 20
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "730",
+      "source_name": "Терки",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 6,
+      "available": 0
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "731",
+      "source_name": "Аерозольні фарби",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 44,
+      "available": 33
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "739",
+      "source_name": "Душові стійки та системи",
+      "source_parent": "608",
+      "category": "plumbing",
+      "total": 22,
+      "available": 19
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "740",
+      "source_name": "Лійки для душу",
+      "source_parent": "614",
+      "category": "plumbing",
+      "total": 14,
+      "available": 7
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "741",
+      "source_name": "Шланги для води",
+      "source_parent": "614",
+      "category": "plumbing",
+      "total": 78,
+      "available": 74
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "742",
+      "source_name": "Шланги для душу",
+      "source_parent": "614",
+      "category": "plumbing",
+      "total": 20,
+      "available": 17
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "743",
+      "source_name": "Шланги підводки",
+      "source_parent": "614",
+      "category": "plumbing",
+      "total": 64,
+      "available": 61
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "744",
+      "source_name": "Ручки для змішувачів",
+      "source_parent": "614",
+      "category": "plumbing",
+      "total": 6,
+      "available": 6
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "745",
+      "source_name": "Вилив для змішувача",
+      "source_parent": "614",
+      "category": "plumbing",
+      "total": 11,
+      "available": 11
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "746",
+      "source_name": "Картриджі",
+      "source_parent": "614",
+      "category": "plumbing",
+      "total": 16,
+      "available": 5
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "75",
+      "source_name": "Поверхневі насоси",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 143,
+      "available": 83
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "751",
+      "source_name": "Ліхтарі налобні",
+      "source_parent": "199",
+      "category": "workshop",
+      "total": 4,
+      "available": 1
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "752",
+      "source_name": "Круги зачистні неткані",
+      "source_parent": "127",
+      "category": "consumables",
+      "total": 17,
+      "available": 8
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "753",
+      "source_name": "Аксесуари для ванної кімнати",
+      "source_parent": "608",
+      "category": "plumbing",
+      "total": 70,
+      "available": 68
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "754",
+      "source_name": "Обладнання для СТО",
+      "source_parent": "157",
+      "category": "workshop",
+      "total": 56,
+      "available": 37
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "755",
+      "source_name": "Генератори",
+      "source_parent": "104",
+      "category": "energy",
+      "total": 56,
+      "available": 2
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "758",
+      "source_name": "Балони газові",
+      "source_parent": "128",
+      "category": "welding",
+      "total": 7,
+      "available": 1
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "763",
+      "source_name": "Сифони для душового піддону",
+      "source_parent": "759",
+      "category": "plumbing",
+      "total": 9,
+      "available": 9
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "764",
+      "source_name": "Сифони для ванни",
+      "source_parent": "759",
+      "category": "plumbing",
+      "total": 6,
+      "available": 6
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "765",
+      "source_name": "Сифони для раковини",
+      "source_parent": "759",
+      "category": "plumbing",
+      "total": 23,
+      "available": 23
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "766",
+      "source_name": "Сифони для кухонної мийки",
+      "source_parent": "759",
+      "category": "plumbing",
+      "total": 25,
+      "available": 24
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "767",
+      "source_name": "Донні клапани",
+      "source_parent": "759",
+      "category": "plumbing",
+      "total": 8,
+      "available": 8
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "768",
+      "source_name": "Комплектуючі для сифонів",
+      "source_parent": "759",
+      "category": "plumbing",
+      "total": 8,
+      "available": 7
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "771",
+      "source_name": "Тримери та мотокоси",
+      "source_parent": "206",
+      "category": "garden",
+      "total": 3,
+      "available": 2
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "773",
+      "source_name": "Ножі, диски, котушки для тримера",
+      "source_parent": "206",
+      "category": "garden",
+      "total": 14,
+      "available": 14
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "774",
+      "source_name": "Промислові обігрівачі",
+      "source_parent": "104",
+      "category": "energy",
+      "total": 16,
+      "available": 9
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "775",
+      "source_name": "Ланцюгові пили",
+      "source_parent": "206",
+      "category": "garden",
+      "total": 11,
+      "available": 11
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "777",
+      "source_name": "Будівельні тази",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 4,
+      "available": 0
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "779",
+      "source_name": "Запчастини до тримерів та мотокос",
+      "source_parent": "633",
+      "category": "spares",
+      "total": 12,
+      "available": 8
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "780",
+      "source_name": "Запчастини до обприскувачів",
+      "source_parent": "633",
+      "category": "spares",
+      "total": 8,
+      "available": 1
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "782",
+      "source_name": "Гофри для сифонів",
+      "source_parent": "759",
+      "category": "plumbing",
+      "total": 2,
+      "available": 2
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "783",
+      "source_name": "Тачки та запчастини",
+      "source_parent": "206",
+      "category": "garden",
+      "total": 16,
+      "available": 12
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "784",
+      "source_name": "Розмічальний інструмент",
+      "source_parent": "189",
+      "category": "construction",
+      "total": 8,
+      "available": 7
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "785",
+      "source_name": "Зварювальне обладнання",
+      "source_parent": "210",
+      "category": "welding",
+      "total": 25,
+      "available": 21
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "81",
+      "source_name": "Насосні станції",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 77,
+      "available": 58
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "87",
+      "source_name": "Насоси для басейну",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 7,
+      "available": 4
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "88",
+      "source_name": "Мотопомпи",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 16,
+      "available": 10
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "89",
+      "source_name": "Насоси напівзаглибні",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 1,
+      "available": 0
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "90",
+      "source_name": "Дренажні насоси",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 36,
+      "available": 28
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "94",
+      "source_name": "Насоси для свердловини",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 405,
+      "available": 327
+    },
+    {
+      "supplier": "SIGMA",
+      "source_category_id": "98",
+      "source_name": "Циркуляційні насоси для опалення",
+      "source_parent": "74",
+      "category": "pumps",
+      "total": 80,
+      "available": 52
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "109778991",
+      "source_name": "Кельмы",
+      "source_parent": "",
+      "category": "construction",
+      "total": 20,
+      "available": 17
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "109793989",
+      "source_name": "Затирка швов",
+      "source_parent": "",
+      "category": "construction",
+      "total": 5,
+      "available": 5
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "109991054",
+      "source_name": "Малярные ленты, скотч",
+      "source_parent": "",
+      "category": "construction",
+      "total": 43,
+      "available": 27
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "110377167",
+      "source_name": "Шпателя с зубом",
+      "source_parent": "",
+      "category": "construction",
+      "total": 13,
+      "available": 12
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "110405198",
+      "source_name": "Алмазные диски отрезные",
+      "source_parent": "110533336",
+      "category": "consumables",
+      "total": 5,
+      "available": 2
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "110409525",
+      "source_name": "Затирка швов",
+      "source_parent": "",
+      "category": "construction",
+      "total": 6,
+      "available": 5
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "114201641",
+      "source_name": "Рулетки строительные",
+      "source_parent": "",
+      "category": "measuring",
+      "total": 53,
+      "available": 11
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "114201826",
+      "source_name": "Шнурки строительные",
+      "source_parent": "",
+      "category": "construction",
+      "total": 13,
+      "available": 9
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "114201844",
+      "source_name": "Линейки",
+      "source_parent": "",
+      "category": "measuring",
+      "total": 17,
+      "available": 14
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "114201846",
+      "source_name": "Столярные уголки, шины, направляющие",
+      "source_parent": "",
+      "category": "measuring",
+      "total": 32,
+      "available": 24
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "114201849",
+      "source_name": "Сегментные ножи и лезвия 9 мм",
+      "source_parent": "",
+      "category": "construction",
+      "total": 38,
+      "available": 18
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "114201851",
+      "source_name": "Сегментные ножи и лезвия 18 мм",
+      "source_parent": "",
+      "category": "construction",
+      "total": 50,
+      "available": 17
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "114201853",
+      "source_name": "Технические и специальные ножи и лезвия",
+      "source_parent": "",
+      "category": "construction",
+      "total": 14,
+      "available": 8
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "114201854",
+      "source_name": "Сегментные ножи и лезвия 22 мм",
+      "source_parent": "",
+      "category": "construction",
+      "total": 3,
+      "available": 0
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "114201860",
+      "source_name": "Сегментные ножи и лезвия 25 мм",
+      "source_parent": "",
+      "category": "construction",
+      "total": 8,
+      "available": 3
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "114201863",
+      "source_name": "Трапециевидные ножи и лезвия",
+      "source_parent": "",
+      "category": "construction",
+      "total": 7,
+      "available": 2
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "115881077",
+      "source_name": "Биты PH",
+      "source_parent": "115881055",
+      "category": "consumables",
+      "total": 15,
+      "available": 15
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "116003412",
+      "source_name": "Уровни строительные",
+      "source_parent": "",
+      "category": "measuring",
+      "total": 9,
+      "available": 5
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "116003944",
+      "source_name": "Правила штукатурные",
+      "source_parent": "",
+      "category": "construction",
+      "total": 7,
+      "available": 6
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "116005632",
+      "source_name": "Держатели, удлинители, адаптеры",
+      "source_parent": "115881055",
+      "category": "consumables",
+      "total": 1,
+      "available": 0
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "116006177",
+      "source_name": "Сверла и буры",
+      "source_parent": "",
+      "category": "consumables",
+      "total": 7,
+      "available": 4
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "116006442",
+      "source_name": "Сверла по керамике и стеклу",
+      "source_parent": "116006177",
+      "category": "consumables",
+      "total": 4,
+      "available": 4
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "116085057",
+      "source_name": "Наборы отверток",
+      "source_parent": "",
+      "category": "hand",
+      "total": 2,
+      "available": 1
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "116085155",
+      "source_name": "Отвертки крестовые РН",
+      "source_parent": "",
+      "category": "hand",
+      "total": 39,
+      "available": 29
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "116092988",
+      "source_name": "Секаторы садовые",
+      "source_parent": "116092975",
+      "category": "garden",
+      "total": 1,
+      "available": 1
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "116841201",
+      "source_name": "Ножницы садовые",
+      "source_parent": "116092975",
+      "category": "garden",
+      "total": 2,
+      "available": 2
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "117095210",
+      "source_name": "Для металла",
+      "source_parent": "117094181",
+      "category": "review",
+      "total": 9,
+      "available": 9
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "117095360",
+      "source_name": "Для пластика и пвх",
+      "source_parent": "117094181",
+      "category": "review",
+      "total": 2,
+      "available": 2
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "117345915",
+      "source_name": "Пилы для сада",
+      "source_parent": "116092975",
+      "category": "garden",
+      "total": 15,
+      "available": 9
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "119734025",
+      "source_name": "Наборы и Комплекты для шпаклевания",
+      "source_parent": "",
+      "category": "construction",
+      "total": 9,
+      "available": 8
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "131538793",
+      "source_name": "Инструмент для электриков",
+      "source_parent": "131537650",
+      "category": "hand",
+      "total": 1,
+      "available": 0
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "132431033",
+      "source_name": "Штукатурные инструменты",
+      "source_parent": "",
+      "category": "construction",
+      "total": 6,
+      "available": 5
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "132431081",
+      "source_name": "Ножницы строительные",
+      "source_parent": "",
+      "category": "construction",
+      "total": 10,
+      "available": 1
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "132431166",
+      "source_name": "Стамески долото",
+      "source_parent": "",
+      "category": "hand",
+      "total": 13,
+      "available": 13
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "135532922",
+      "source_name": "Диски отрезные, пильные, зачистные",
+      "source_parent": "",
+      "category": "consumables",
+      "total": 7,
+      "available": 7
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "136270271",
+      "source_name": "Бумага шлифовальная",
+      "source_parent": "136270268",
+      "category": "consumables",
+      "total": 5,
+      "available": 5
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "137379642",
+      "source_name": "Штангенциркули",
+      "source_parent": "",
+      "category": "measuring",
+      "total": 7,
+      "available": 6
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "137425847",
+      "source_name": "Угломеры (малки)",
+      "source_parent": "",
+      "category": "measuring",
+      "total": 4,
+      "available": 4
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "137426215",
+      "source_name": "Конусные линейки",
+      "source_parent": "",
+      "category": "measuring",
+      "total": 2,
+      "available": 2
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "137543025",
+      "source_name": "Точильные камни",
+      "source_parent": "",
+      "category": "consumables",
+      "total": 9,
+      "available": 8
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "138980826",
+      "source_name": "Трубные",
+      "source_parent": "138921041",
+      "category": "hand",
+      "total": 3,
+      "available": 0
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139722779",
+      "source_name": "Ручные рубанки",
+      "source_parent": "",
+      "category": "hand",
+      "total": 14,
+      "available": 14
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139722853",
+      "source_name": "Молотки, киянки",
+      "source_parent": "",
+      "category": "hand",
+      "total": 6,
+      "available": 6
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139723329",
+      "source_name": "Японские двухсторонние RYOBA",
+      "source_parent": "139723190",
+      "category": "hand",
+      "total": 21,
+      "available": 14
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139723342",
+      "source_name": "Японские односторонние KATABA",
+      "source_parent": "139723190",
+      "category": "hand",
+      "total": 28,
+      "available": 13
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139723394",
+      "source_name": "Японские обушковые DOZUKI",
+      "source_parent": "139723190",
+      "category": "hand",
+      "total": 12,
+      "available": 11
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139724163",
+      "source_name": "Специальные ( выкружные, гибкие )",
+      "source_parent": "139723190",
+      "category": "hand",
+      "total": 9,
+      "available": 7
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139725572",
+      "source_name": "Складные, садовые",
+      "source_parent": "139723190",
+      "category": "garden",
+      "total": 13,
+      "available": 9
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139726106",
+      "source_name": "Для листовых материалов (МДФ, ламинат)",
+      "source_parent": "139723190",
+      "category": "hand",
+      "total": 3,
+      "available": 0
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139726473",
+      "source_name": "Универсальные",
+      "source_parent": "139723190",
+      "category": "hand",
+      "total": 3,
+      "available": 3
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139726843",
+      "source_name": "Полотна для сабельных пил",
+      "source_parent": "",
+      "category": "consumables",
+      "total": 8,
+      "available": 7
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139726966",
+      "source_name": "Универсальные",
+      "source_parent": "",
+      "category": "review",
+      "total": 5,
+      "available": 5
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139913359",
+      "source_name": "Нарезчики швов",
+      "source_parent": "",
+      "category": "construction",
+      "total": 6,
+      "available": 6
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139913458",
+      "source_name": "Радиусы и окантовщики",
+      "source_parent": "",
+      "category": "construction",
+      "total": 8,
+      "available": 6
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139913759",
+      "source_name": "Гладилки для бетона из металла (поплавки)",
+      "source_parent": "",
+      "category": "construction",
+      "total": 12,
+      "available": 12
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139913768",
+      "source_name": "Магнезитовые и алюминиевые гладилки (поплавки)",
+      "source_parent": "",
+      "category": "construction",
+      "total": 3,
+      "available": 3
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139914290",
+      "source_name": "Ручки и удлинители",
+      "source_parent": "",
+      "category": "construction",
+      "total": 2,
+      "available": 2
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139914384",
+      "source_name": "Поворотные механизмы, кронштейны, адаптеры, монтажные пластины",
+      "source_parent": "",
+      "category": "construction",
+      "total": 4,
+      "available": 4
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "139914490",
+      "source_name": "Щетки финишные и уборочные",
+      "source_parent": "",
+      "category": "construction",
+      "total": 2,
+      "available": 1
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "140999830",
+      "source_name": "Шпатели",
+      "source_parent": "140957849",
+      "category": "construction",
+      "total": 9,
+      "available": 9
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "141954417",
+      "source_name": "Аксесуари для механічних шпателів",
+      "source_parent": "",
+      "category": "construction",
+      "total": 7,
+      "available": 6
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "148887023",
+      "source_name": "Поясные сумки, чехлы для инструмента",
+      "source_parent": "",
+      "category": "storage",
+      "total": 22,
+      "available": 22
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "155660132",
+      "source_name": "Пистолеты для герметиков",
+      "source_parent": "155660131",
+      "category": "construction",
+      "total": 1,
+      "available": 0
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "52972067",
+      "source_name": "Правила для стяжки",
+      "source_parent": "",
+      "category": "construction",
+      "total": 3,
+      "available": 3
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "6378107",
+      "source_name": "",
+      "source_parent": "",
+      "category": "review",
+      "total": 420,
+      "available": 311
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "97603225",
+      "source_name": "Строительные ёмкости, лотки малярные",
+      "source_parent": "",
+      "category": "construction",
+      "total": 4,
+      "available": 4
+    },
+    {
+      "supplier": "ZAINSTRUMENTOM",
+      "source_category_id": "97603803",
+      "source_name": "Инструмент для работы с гипсокартоном",
+      "source_parent": "",
+      "category": "construction",
+      "total": 20,
+      "available": 12
+    }
+  ]
+}
