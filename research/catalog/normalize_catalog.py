@@ -8,6 +8,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
+from catalog_policy import audit_policy
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -184,6 +185,7 @@ def main():
         try:
             records, missing = normalize(supplier, fetch(env), categories)
             result[supplier] = summarize(records, missing)
+            result[supplier]['commercial_policy_draft'] = audit_policy(records)
             del records
         except Exception as exc:
             result[supplier] = {"status":"HOLD","error_type":type(exc).__name__}
