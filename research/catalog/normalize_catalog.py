@@ -147,24 +147,41 @@ def normalize_offer(supplier, offer, categories, duplicate=False):
         "order_status": "blocked_pending_policy",
     }
 
-def normalize_with_audit(supplier, data, categories):
+def normalize_with_audit(supplier, data, categories, *, exceptions=None):
     if supplier not in SUPPLIERS:
         raise ValueError("unknown supplier")
     root = parse(data)
     by_sku, counts = {}, Counter()
     raw_count = 0
+    def retain_exception(ordinal, node, reason):
+        if exceptions is not None:
+            exceptions.append({
+                "supplier": supplier, "source_row": ordinal, "reason": reason,
+                "supplier_sku": clean(node.findtext("vendorCode")) or None,
+                "source_offer_id": clean(node.get("id")) or None,
+                "source_category": clean(node.findtext("categoryId")) or None,
+                "name": clean(node.findtext("name_ua")) or clean(node.findtext("name")) or None,
+                "source_available": node.get("available"),
+                "source_row_sha256": hashlib.sha256(ET.tostring(node, encoding="utf-8")).hexdigest(),
+            })
     for offer in root.findall(".//offer"):
         raw_count += 1
         sku = clean(offer.findtext("vendorCode"))
         if not sku:
             counts["missing_sku_rows"] += 1
+            retain_exception(raw_count, offer, "missing_sku")
             continue
         counts[sku + "\0"] += 1
         prior = by_sku.get(sku)
-        if prior is None or (prior.get("available") != "true" and offer.get("available") == "true"):
-            by_sku[sku] = offer
+        if prior is None:
+            by_sku[sku] = (raw_count, offer)
+        elif prior[1].get("available") != "true" and offer.get("available") == "true":
+            retain_exception(prior[0], prior[1], "duplicate_sku")
+            by_sku[sku] = (raw_count, offer)
+        else:
+            retain_exception(raw_count, offer, "duplicate_sku")
     records = [normalize_offer(supplier, offer, categories, counts[sku + "\0"] > 1)
-               for sku, offer in sorted(by_sku.items())]
+               for sku, (_, offer) in sorted(by_sku.items())]
     duplicate_rows = sum(counts[sku + "\0"] - 1 for sku in by_sku)
     audit = {
         "raw_rows": raw_count, "unique_records": len(records),
