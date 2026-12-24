@@ -2,7 +2,6 @@
 All external approvals remain false in live research.
 """
 from collections import Counter
-from decimal import Decimal, InvalidOperation
 
 # Narrow source categories for preliminary logistics triage, not shipping approval.
 SMALL_ITEM_CANDIDATES = {
@@ -15,13 +14,16 @@ def evaluate(record, *, publication_rights=False, taxonomy_approved=False,
              quantity_confirmed=False, logistics_confirmed=False,
              unit_and_minimum_confirmed=False, price_and_margin_confirmed=False):
     flags = set(record["flags"])
-    hard = flags & {"classification_review","missing_name","missing_photo",
-                    "duplicate_source_sku","pickup_only_review","oversize_review"}
+    # B.5: no merchandising or Prom logistics filters on catalog coverage.
+    # A candidate is not a permission to publish. Even incomplete listings
+    # require the external publication/ taxonomy/ commercial gates below.
+    candidate = bool(record.get("sku") and record.get("id"))
+    review = flags & {"classification_review","missing_name","missing_photo",
+                      "duplicate_source_sku","pickup_only_review","oversize_review"}
     if not record.get("candidate_rrp_uah"):
-        hard.add("price_unconfirmed")
+        review.add("price_unconfirmed")
     if record["logistics"] in {"pickup_only_review","oversize_review"}:
-        hard.add(record["logistics"])
-    candidate = not hard
+        review.add(record["logistics"])
     if record["logistics"] == "dimensions_within_limit":
         triage = "explicit_dimensions_within_limit"
     elif record["logistics"] in {"pickup_only_review","oversize_review"}:
@@ -31,10 +33,15 @@ def evaluate(record, *, publication_rights=False, taxonomy_approved=False,
     else:
         triage = "logistics_review"
     display = candidate and publication_rights and taxonomy_approved and commercial_policy_approved
-    request_candidate = candidate and record["availability"] == "supplier_available"
-    request = display and request_candidate and source_fresh
+    # An inquiry is not a reservation or a confirmed order.
+    request_candidate = candidate
+    request = display and request_candidate
     invoice_checks = {
         "request_allowed": request,
+        "source_fresh": source_fresh,
+        "supplier_available": record["availability"] == "supplier_available",
+        "identity_resolved": not bool(flags & {"duplicate_source_sku","missing_name"}),
+        "price_present": bool(record.get("candidate_rrp_uah")),
         "quantity_confirmed": quantity_confirmed,
         "logistics_confirmed": logistics_confirmed,
         "unit_and_minimum_confirmed": unit_and_minimum_confirmed,
@@ -51,7 +58,8 @@ def evaluate(record, *, publication_rights=False, taxonomy_approved=False,
         "invoice_line_checks_pass": line_checks_pass,
         "invoice_enabled": False,
         "logistics_triage": triage,
-        "blocking_flags": sorted(hard),
+        "review_flags": sorted(review),
+        "blocking_flags": [],
     }
 
 def audit_policy(records):
@@ -62,6 +70,6 @@ def audit_policy(records):
                       "request_allowed","invoice_line_checks_pass","invoice_enabled"):
             counts[field] += bool(p[field])
         counts["logistics_" + p["logistics_triage"]] += 1
-        for reason in p["blocking_flags"]:
-            counts["blocked_" + reason] += 1
+        for reason in p["review_flags"]:
+            counts["review_" + reason] += 1
     return dict(counts)

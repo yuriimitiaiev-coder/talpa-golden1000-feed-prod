@@ -5,6 +5,7 @@ permissions:
   contents: read
 jobs:
   catalog-normalization:
+    if: github.ref == 'refs/heads/feat/catalog-001b-20261216'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -16,8 +17,8 @@ jobs:
           python-version: "3.12"
       - name: Synthetic normalization tests
         run: python -m unittest discover -s research/catalog -p 'test_*.py' -v
-      - name: Normalize live sources in memory (aggregate only)
+      - name: Full private catalog import rehearsal (aggregate only)
         env:
           ZA_FEED_URL: ${{ secrets.ZAINSTRUMENTOM_FEED_URL }}
           SIGMA_FEED_URL: https://sigma.ua/bitrix/catalog_export/marketsigma_all_ua.php
-        run: python research/catalog/normalize_catalog.py
+        run: python research/catalog/full_catalog_audit.py

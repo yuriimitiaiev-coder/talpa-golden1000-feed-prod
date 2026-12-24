@@ -129,6 +129,14 @@ def normalize_offer(supplier, offer, categories, duplicate=False):
     return {
         "id": hashlib.sha256((supplier + "\0" + sku).encode("utf-8")).hexdigest(),
         "supplier": supplier, "sku": sku, "category": category,
+        # Private procurement identity; never serialize directly to the public API.
+        # A source retail price is NOT a verified wholesale cost.
+        "procurement": {
+            "supplier": supplier, "supplier_sku": sku,
+            "source_offer_id": clean(offer.get("id")) or None,
+            "supplier_product_url": None,
+            "purchase_price_uah": None,
+        },
         "name_ua": name_ua or None, "name_original": name_original or None,
         "source_category": category_id, "photo_count": photos,
         "candidate_rrp_uah": str(candidate) if candidate is not None else None,
@@ -139,10 +147,14 @@ def normalize_offer(supplier, offer, categories, duplicate=False):
         "order_status": "blocked_pending_policy",
     }
 
-def normalize(supplier, data, categories):
+def normalize_with_audit(supplier, data, categories):
+    if supplier not in SUPPLIERS:
+        raise ValueError("unknown supplier")
     root = parse(data)
     by_sku, counts = {}, Counter()
+    raw_count = 0
     for offer in root.findall(".//offer"):
+        raw_count += 1
         sku = clean(offer.findtext("vendorCode"))
         if not sku:
             counts["missing_sku_rows"] += 1
@@ -153,8 +165,20 @@ def normalize(supplier, data, categories):
             by_sku[sku] = offer
     records = [normalize_offer(supplier, offer, categories, counts[sku + "\0"] > 1)
                for sku, offer in sorted(by_sku.items())]
-    assert len({r["id"] for r in records}) == len(records)
-    return records, counts["missing_sku_rows"]
+    duplicate_rows = sum(counts[sku + "\0"] - 1 for sku in by_sku)
+    audit = {
+        "raw_rows": raw_count, "unique_records": len(records),
+        "missing_sku_rows": counts["missing_sku_rows"], "duplicate_rows": duplicate_rows,
+    }
+    if raw_count != len(records) + audit["missing_sku_rows"] + duplicate_rows:
+        raise ValueError("source reconciliation mismatch")
+    if len({r["id"] for r in records}) != len(records):
+        raise ValueError("identity collision")
+    return records, audit
+
+def normalize(supplier, data, categories):
+    records, audit = normalize_with_audit(supplier, data, categories)
+    return records, audit["missing_sku_rows"]
 
 def summarize(records, missing):
     return {
